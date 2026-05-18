@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ApartmentAI</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="hero">
+    <h1>🏠 Прогнозування цін на квартири</h1>
+    <p>Введіть параметри квартири — система розрахує ринкову вартість за допомогою ML-моделі</p>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>Параметри квартири</h2>
+      <form id="predict-form">
+
+        <div class="form-group">
+          <label>Місто</label>
+          <select id="city" name="city" required>
+            <option value="">Оберіть місто</option>
+            <option value="Київ">Київ</option>
+            <option value="Львів">Львів</option>
+            <option value="Харків">Харків</option>
+            <option value="Дніпро">Дніпро</option>
+            <option value="Одеса">Одеса</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Район</label>
+          <select id="district" name="district" required>
+            <option value="">Оберіть район</option>
+          </select>
+        </div>
+
+        <div class="two-cols">
+          <div class="form-group">
+            <label>Площа (м²)</label>
+            <input type="number" id="area" name="area" required/>
+          </div>
+          <div class="form-group">
+            <label>Кімнати</label>
+            <select id="rooms" name="rooms" required>
+              <option value="">—</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="form-group">
+            <label>Поверх</label>
+            <input type="number" id="floor" name="floor" required/>
+          </div>
+          <div class="form-group">
+            <label>Поверхів у будинку</label>
+            <input type="number" id="total_floors" name="total_floors" required/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Тип будинку</label>
+          <select id="building_type" name="building_type" required>
+            <option value="">Оберіть</option>
+            <option value="панель">Панель</option>
+            <option value="цегла">Цегла</option>
+            <option value="моноліт">Моноліт</option>
+            <option value="хрущовка">Хрущовка</option>
+            <option value="сталінка">Сталінка</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Стан ремонту</label>
+          <select id="renovation" name="renovation" required>
+            <option value="">Оберіть</option>
+            <option value="без ремонту">Без ремонту</option>
+            <option value="косметичний">Косметичний</option>
+            <option value="євроремонт">Євроремонт</option>
+            <option value="дизайнерський">Дизайнерський</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Рік побудови</label>
+          <input type="number" id="year" name="year" required/>
+        </div>
+
+        <button type="submit" class="btn">🔍 Розрахувати ціну</button>
+
+      </form>
+    </div>
+
+    <div class="card result-card">
+      <h2>Результат</h2>
+      <div id="result-placeholder" class="placeholder">
+        Заповніть форму для прогнозу
+      </div>
+      <div id="status-box" class="hidden"></div>
+      <div id="result-box" class="hidden">
+        <div class="price-label">Прогнозована вартість</div>
+        <div class="price" id="result-price">—</div>
+        <div class="currency">USD</div>
+        <div class="result-details" id="result-details"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card history-card">
+    <div class="history-header">
+      <h2>Останні прогнози</h2>
+      <a href="/history">Вся історія →</a>
+    </div>
+    <div id="history-table-wrap">
+      <p class="loading">Завантаження...</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
